@@ -28,6 +28,16 @@ class UsersTableSeeder extends Seeder
                 'name' => 'testuser3',
                 'password' => Hash::make('password'),
             ],
+            [
+                'id' => 4,
+                'name' => 'testuser4',
+                'password' => Hash::make('password'),
+            ],
+            [
+                'id' => 5,
+                'name' => 'testuser5',
+                'password' => Hash::make('password'),
+            ],
         ];
         
         foreach($users as $user){
