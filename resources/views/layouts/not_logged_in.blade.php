@@ -3,7 +3,6 @@
 
     <header>
         <ul class="header_nav">
-            
             <li class="register_link">
               <a href="{{ route('register') }}">
                 サインアップ
@@ -15,7 +14,6 @@
                 ログイン
               </a>
             </li>
-            
         </ul>
     </header>
 

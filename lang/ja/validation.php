@@ -85,12 +85,11 @@ return [
 
     'attributes' => [
         'name' => '名前',
-        // 'email' => 'メールアドレス',
         'password' => 'パスワード',
+        'content' => '投稿内容',
+        // 'email' => 'メールアドレス',
         // 'profile' => 'プロフィール',
         // 'description' => '商品説明',
-        // 'category_id' => 'カテゴリー',
-        // 'price' => '価格',
         // 'image' => '画像',
     ],
 

@@ -3,7 +3,7 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use App\Models\Blog;
+use Illuminate\Support\Facades\DB;
 
 class BlogsTableSeeder extends Seeder
 {
@@ -23,7 +23,7 @@ class BlogsTableSeeder extends Seeder
         ];
         
         foreach($blogs as $blog){
-            Blog::create($blog);
+            DB::table('blogs')->insert($blog);
         }
     }
 }

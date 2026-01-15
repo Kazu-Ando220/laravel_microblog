@@ -2,7 +2,6 @@
 @section('header')
 
     <header class="header">
-        
         <div class="header_left">
             <a href="{{ route('blogs.index') }}" class="logo">
                 MicroBlog
@@ -21,7 +20,6 @@
                 <input type=submit value="ログアウト">
             </form>
         </div>
-        
     </header>
 
 @endsection
