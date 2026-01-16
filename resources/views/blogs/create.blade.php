@@ -10,7 +10,7 @@
           @csrf
           <div>
               投稿内容 :<br>
-              <textarea name="content" rows="10" cols="100">{{ old('content') }}</textarea>
+              <textarea name="content" rows="10" cols="100"></textarea>
           </div>
           
           <div>

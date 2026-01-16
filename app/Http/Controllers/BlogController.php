@@ -37,28 +37,35 @@ class BlogController extends Controller
         ]);
         
         return redirect()->route('blogs.index')
-            ->with('success', '投稿を追加しました');
+            ->with('success', '投稿を追加しました。');
     }
 
-    public function show($id)
+    public function edit(Blog $blog)
     {
-        //
+        // updateポリシーで本人確認チェック
+        $this->authorize('update', $blog);
+        $title = '投稿編集';
+        
+        return view ('blogs.edit', compact('title', 'blog'));
     }
 
-    public function edit($id)
+    public function update(BlogRequest $request, Blog $blog)
     {
-        return view ('blogs.edit', [
-            'title' => '投稿編集',
-        ]);
+        // updateポリシーで本人確認チェック
+        $this->authorize('update', $blog);
+        $blog->update($request->only('content'));
+        
+        return redirect()->route('blogs.index')
+            ->with('success', '投稿内容を更新しました。');
     }
 
-    public function update(Request $request, $id)
+    public function destroy(Blog $blog)
     {
-        //
-    }
-
-    public function destroy($id)
-    {
-        //
+        // deleteポリシーで認可チェック
+        $this->authorize('delete', $blog);
+        $blog->delete();
+        
+        return redirect()->route('blogs.index')
+            ->with('success', '投稿を削除しました。');
     }
 }

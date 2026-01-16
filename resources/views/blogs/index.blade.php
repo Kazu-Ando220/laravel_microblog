@@ -13,7 +13,8 @@
               投稿日時 : {{ $blog->created_at }}<br>
 
               [<a href="{{ route('blogs.edit', $blog) }}">編集</a>]
-              <form method="POST" action="{{ route('blogs.destroy', $blog) }}" class="delete">
+              <form method="POST" action="{{ route('blogs.destroy', $blog) }}" class="delete"
+                    onsubmit="return confirm('本当に削除しますか?');">
                   @csrf
                   @method('DELETE')
                   <input type="submit" value="削除">
