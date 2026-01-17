@@ -20,7 +20,7 @@ class UsersTableSeeder extends Seeder
         ];
         
         foreach($users as $user){
-            DB::table('users')->insert($user);
+            DB::table('users')->updateOrInsert(['id' => $user['id']], $user);
         }
     }
 }

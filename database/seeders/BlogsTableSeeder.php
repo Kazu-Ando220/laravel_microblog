@@ -23,7 +23,7 @@ class BlogsTableSeeder extends Seeder
         ];
         
         foreach($blogs as $blog){
-            DB::table('blogs')->insert($blog);
+            DB::table('blogs')->updateOrInsert(['content' => $blog['content']], $blog);
         }
     }
 }
