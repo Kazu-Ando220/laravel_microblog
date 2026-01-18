@@ -3,7 +3,20 @@
 @section('title', $title)
 @section('content')
 
-  <h1>{{ $title }}</h1>
+  <h1 class="py-3">{{ $title }}</h1>
+  <h2 class="recommendation mb-1">おすすめユーザー</h2>
+  
+  <ul class="recommended_users">
+    @forelse($recommended_users as $recommended_user)
+        <li>
+            <a href="{{ route('users.show', $recommended_user) }}" class="user_link">{{ $recommended_user->name }}</a>
+        </li>
+    @empty
+        <li>他のユーザーが存在しません</li>
+    @endforelse
+  </ul>
+  
+  <h2 class="timeline mt-3 mb-4">タイムライン</h2>
   
   <ul class="blogs_content">
       @forelse($blogs as $blog)

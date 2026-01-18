@@ -17,10 +17,12 @@ class UsersTableSeeder extends Seeder
             ['id' => 3,'name' => 'testuser3','password' => Hash::make('password')],
             ['id' => 4,'name' => 'testuser4','password' => Hash::make('password')],
             ['id' => 5,'name' => 'testuser5','password' => Hash::make('password')],
+            ['id' => 6,'name' => 'testuser6','password' => Hash::make('password')],
         ];
         
         foreach($users as $user){
-            DB::table('users')->updateOrInsert(['id' => $user['id']], $user);
+            DB::table('users')->updateOrInsert(
+                ['id' => $user['id']], $user);
         }
     }
 }

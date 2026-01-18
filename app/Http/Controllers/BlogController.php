@@ -2,9 +2,10 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use App\Models\Blog;
 use App\Http\Requests\BlogRequest;
+use App\Models\Blog;
+use App\Models\User;
+use Illuminate\Http\Request;
 
 class BlogController extends Controller
 {
@@ -17,8 +18,10 @@ class BlogController extends Controller
     {
         $title = '投稿一覧';
         $blogs = \Auth::user()->blogs()->latestWithId()->paginate(5);
+        $user = \Auth::user();
+        $recommended_users = $user->getRecommendedUsers();
         
-        return view ('blogs.index', compact('title', 'blogs'));
+        return view ('blogs.index', compact('title', 'blogs', 'recommended_users'));
     }
 
     public function create()
