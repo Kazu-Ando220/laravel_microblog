@@ -3,7 +3,7 @@
 @section('title', $title)
 @section('content')
 
-  <h1>{{ $title }}</h1>
+  <h1 class="py-3">{{ $title }}</h1>
   
   <div class="blogs_add">
       <form method="POST" action="{{ route('blogs.store') }}" class="blogs_add_form">

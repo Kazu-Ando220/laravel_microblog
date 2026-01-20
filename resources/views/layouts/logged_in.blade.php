@@ -6,9 +6,6 @@
             <a href="{{ route('blogs.index') }}" class="logo">
                 MicroBlog
             </a>
-            <a href="{{ route('blogs.index') }}" class="timeline_link">
-                投稿一覧
-            </a>
         </div>
         
         <div class="header_right">

@@ -20,10 +20,19 @@ class BlogsTableSeeder extends Seeder
             ['user_id' => 4, 'content' => 'testuser4の2つ目の投稿です。'],
             ['user_id' => 5, 'content' => 'testuser5の1つ目の投稿です。'],
             ['user_id' => 5, 'content' => 'testuser5の2つ目の投稿です。'],
+            ['user_id' => 6, 'content' => 'testuser6の1つ目の投稿です。'],
+            ['user_id' => 6, 'content' => 'testuser6の2つ目の投稿です。'],
         ];
         
         foreach($blogs as $blog){
-            DB::table('blogs')->insert($blog);
+            DB::table('blogs')->updateOrInsert(
+                ['content' => $blog['content']],
+                [
+                    ...$blog,
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]
+            );
         }
     }
 }

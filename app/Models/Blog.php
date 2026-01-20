@@ -11,13 +11,21 @@ class Blog extends Model
     
     protected $fillable = ['user_id', 'content'];
     
-    public function user(){
+    public function user()
+    {
         return $this->belongsTo(User::class);
     }
     
+    // 投稿の並び替え(新着かつIDが大きい順)
     public function scopeLatestWithId($query)
     {
         return $query->orderBy('created_at', 'desc')
                      ->orderBy('id', 'desc');
+    }
+    
+    // 投稿内容を更新する
+    public function updateContent($content)
+    {
+        $this->update(['content' => $content]);
     }
 }

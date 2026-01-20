@@ -13,19 +13,10 @@
     <div class="container">
         @yield('header')
     
-        {{-- バリデーションエラー用 --}}
         @foreach($errors->all() as $error)
           <p class="error">{{ $error }}</p>
         @endforeach
         
-        {{-- セッションエラー用 --}}
-        @if (\Session::has('error'))
-            <div class="error">
-                {{ \Session::get('error') }}
-            </div>
-        @endif 
-    
-        {{-- 成功メッセージ用 --}}
         @if (\Session::has('success'))
             <div class="success">
                 {{ \Session::get('success') }}
