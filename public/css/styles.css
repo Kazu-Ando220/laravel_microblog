@@ -5,7 +5,7 @@ form div {
 .container {
   max-width: 960px;
   margin: 0 auto;
-  padding: 0 16px;
+  padding: 0 16px 10px;
 }
 
 .header_nav {
@@ -109,4 +109,12 @@ a.btn:hover {
   border: 1px solid #000;
   padding: 16px;
   margin-bottom: 20px;
+}
+
+.follow, .unfollow {
+  cursor: pointer;
+}
+
+.follow_actions {
+  margin: 16px 0;
 }

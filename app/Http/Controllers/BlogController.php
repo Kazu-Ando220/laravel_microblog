@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\BlogRequest;
 use App\Models\Blog;
-use App\Models\User;
 use Illuminate\Http\Request;
 
 class BlogController extends Controller
@@ -16,9 +15,9 @@ class BlogController extends Controller
     
     public function index()
     {
-        $title = '投稿一覧';
-        $blogs = \Auth::user()->blogs()->latestWithId()->paginate(5);
         $user = \Auth::user();
+        $title = '投稿一覧';
+        $blogs = $user->getTimelineBlogs();
         $recommended_users = $user->getRecommendedUsers();
         
         return view ('blogs.index', compact('title', 'blogs', 'recommended_users'));
@@ -34,10 +33,7 @@ class BlogController extends Controller
 
     public function store(BlogRequest $request)
     {
-        Blog::create([
-            'user_id' => \Auth::user()->id,
-            'content' => $request->content,
-        ]);
+        \Auth::user()->createBlog($request->content);
         
         return redirect()->route('blogs.index')
             ->with('success', '投稿を追加しました。');
@@ -56,7 +52,7 @@ class BlogController extends Controller
     {
         // updateポリシーで本人確認チェック
         $this->authorize('update', $blog);
-        $blog->update($request->only('content'));
+        $blog->updateContent($request->content);
         
         return redirect()->route('blogs.index')
             ->with('success', '投稿内容を更新しました。');
