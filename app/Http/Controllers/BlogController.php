@@ -60,7 +60,7 @@ class BlogController extends Controller
 
     public function destroy(Blog $blog)
     {
-        // deleteポリシーで認可チェック
+        // deleteポリシーで本人確認チェック
         $this->authorize('delete', $blog);
         $blog->delete();
         
