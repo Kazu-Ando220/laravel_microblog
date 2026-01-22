@@ -3,10 +3,10 @@
 @section('title', $title)
 @section('content')
 
-  <h1 class="py-3">{{ $title }}</h1>
+  <h1 class="py-2">{{ $title }}</h1>
   
   <div class="blogs_add">
-      <form method="POST" action="{{ route('blogs.store') }}" class="blogs_add_form">
+      <form method="POST" action="{{ route('blogs.store') }}" class="add_form">
           @csrf
           <div>
               投稿内容 :<br>
