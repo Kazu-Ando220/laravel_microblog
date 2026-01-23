@@ -23,7 +23,17 @@ class Blog extends Model
                      ->orderBy('id', 'desc');
     }
     
-    // 投稿内容を更新する
+    // 自分以外のユーザーの投稿からキーワード検索
+    public function scopesearchByKeyword($query, $keyword)
+    {
+        $currentUserId = auth()->id();
+        
+        return $query->where('user_id', '!=', $currentUserId)
+                   ->where('content', 'like', "%{$keyword}%")
+                   ->orderBy('created_at', 'desc')
+                   ->orderBy('id', 'desc');
+    }
+    
     public function updateContent($content)
     {
         $this->update(['content' => $content]);

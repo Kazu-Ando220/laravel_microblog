@@ -52,6 +52,27 @@ class User extends Authenticatable
                      ->inRandomOrder();
     }
     
+    // 基本機能のメソッド
+    public function createBlog($content)
+    {
+        return $this->blogs()->create([
+            'content' => $content,
+        ]);
+    }
+    
+    // タイムライン用の投稿を取得(自分+フォロー中ユーザー)
+    public function getTimelineBlogs()
+    {
+        $follow_user_ids = $this->followingIds();
+        $target_Ids = $follow_user_ids;
+        $target_Ids[] = $this->id;
+        
+        return Blog::whereIn('user_id', $target_Ids)
+                   ->latestWithId()
+                   ->paginate(3);
+    }
+    
+    // フォロー機能のメソッド
     // 指定ユーザーのフォロー
     public function followUser(User $user)
     {
@@ -64,7 +85,7 @@ class User extends Authenticatable
         $this->follow_users()->detach($user->id);
     }
     
-    // 指定したユーザーをフォロー中か判定
+    // 指定ユーザーのフォロー・未フォロー判定
     public function isFollowing($userId)
     {
         return $this->follow_users()
@@ -90,23 +111,24 @@ class User extends Authenticatable
                   ->get();
     }
     
-    // 新規投稿を作成
-    public function createBlog($content)
+    // 検索機能のメソッド
+    // 投稿一覧画面用の投稿を取得(キーワードがあれば検索、なければタイムライン)
+    public function getBlogsForIndex($keyword = null)
     {
-        return $this->blogs()->create([
-            'content' => $content,
-        ]);
+        if (!empty($keyword)) {
+            return Blog::searchByKeyword($keyword)->paginate(3);
+        }
+        
+        return $this->getTimelineBlogs();
     }
     
-    // タイムライン用の投稿を取得(自分+フォロー中ユーザー)
-    public function getTimelineBlogs()
+    // 投稿一覧画面用のおすすめユーザーを取得(検索時は空)
+    public function getRecommendedUsersForIndex($keyword = null)
     {
-        $follow_user_ids = $this->followingIds();
-        $target_Ids = $follow_user_ids;
-        $target_Ids[] = $this->id;
+        if (!empty($keyword)) {
+            return collect();
+        }
         
-        return Blog::whereIn('user_id', $target_Ids)
-                   ->latestWithId()
-                   ->paginate(3);
+        return $this->getRecommendedUsers();
     }
 }

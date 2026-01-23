@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\BlogRequest;
 use App\Models\Blog;
+
 use Illuminate\Http\Request;
 
 class BlogController extends Controller
@@ -13,14 +14,17 @@ class BlogController extends Controller
         $this->middleware('auth');
     }
     
-    public function index()
+    public function index(Request $request)
     {
         $user = \Auth::user();
         $title = '投稿一覧';
-        $blogs = $user->getTimelineBlogs();
-        $recommended_users = $user->getRecommendedUsers();
+        $keyword = $request->keyword;
+        // キーワードに応じて投稿を取得(検索 or タイムライン)
+        $blogs = $user->getBlogsForIndex($keyword);
+        // おすすめユーザーを取得(検索時は空)
+        $recommended_users = $user->getRecommendedUsersForIndex();
         
-        return view ('blogs.index', compact('title', 'blogs', 'recommended_users'));
+        return view ('blogs.index', compact('title', 'blogs', 'recommended_users', 'keyword'));
     }
 
     public function create()
@@ -60,7 +64,7 @@ class BlogController extends Controller
 
     public function destroy(Blog $blog)
     {
-        // deleteポリシーで認可チェック
+        // deleteポリシーで本人確認チェック
         $this->authorize('delete', $blog);
         $blog->delete();
         
