@@ -3,7 +3,7 @@
 @section('title', $title)
 @section('content')
 
-  <h1 class="py-2">{{ $title }}</h1>
+  <h1>{{ $title }}</h1>
   <p>ユーザー名:{{ $user->name }}</p>
   
   @if (Auth::id() !== $user->id)
@@ -25,9 +25,9 @@
       </ul>
   @endif
   
-  <ul class="blog_list mb-4">
+  <ul class="blog_list">
       @foreach($blogs as $blog)
-          <li class="blog_item mb-3">
+          <li class="blog_item">
               投稿内容 : {!! nl2br(e($blog->content)) !!}<br>
               投稿日時 : {{ $blog->created_at }}
           </li>

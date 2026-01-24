@@ -1,7 +1,7 @@
 @extends('layouts.not_logged_in')
 @section('content')
 
-    <h1 class="py-2">サインアップ</h1>
+    <h1>サインアップ</h1>
     
     <form method="POST" action="{{ route('register') }}">
         @csrf
