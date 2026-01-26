@@ -6,9 +6,7 @@ use App\Http\Controllers\BlogController;
 use App\Http\Controllers\FollowController;
 use App\Http\Controllers\UserController;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [BlogController::class, 'index'])->name('top');
 
 Auth::routes();
 
